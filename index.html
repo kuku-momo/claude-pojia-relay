@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>claude 破甲中转站 · 三条 Claude 线路怎么选与接入</title>
+<meta name="description" content="claude 破甲中转站的三条线路：Kiro 走量 0.15–0.4×、Max 真机 0.9× 起、AWSB 2.9×，各自改不改写、怎么接、401/403/404 怎么排。">
+<meta name="keywords" content="claude破甲中转站,claude 破甲 中转,claude 中转站 线路,claude code 破甲 中转,claude 不降智 中转">
+<link rel="canonical" href="https://kuku-momo.github.io/claude-pojia-relay/">
+<link rel="alternate" hreflang="zh-CN" href="https://kuku-momo.github.io/claude-pojia-relay/"><link rel="alternate" hreflang="x-default" href="https://kuku-momo.github.io/claude-pojia-relay/">
+<meta property="og:type" content="article"><meta property="og:title" content="claude 破甲中转站 · 三条 Claude 线路怎么选与接入">
+<meta property="og:description" content="claude 破甲中转站的三条线路：Kiro 走量 0.15–0.4×、Max 真机 0.9× 起、AWSB 2.9×，各自改不改写、怎么接、401/403/404 怎么排。"><meta property="og:url" content="https://kuku-momo.github.io/claude-pojia-relay/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f6feb'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>T</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"claude 破甲中转站：三条线路的差别与选择","description":"claude 破甲中转站的三条线路：Kiro 走量 0.15–0.4×、Max 真机 0.9× 起、AWSB 2.9×，各自改不改写、怎么接、401/403/404 怎么排。","inLanguage":"zh-CN","mainEntityOfPage":"https://kuku-momo.github.io/claude-pojia-relay/","author":{"@type":"Organization","name":"TTapi"},"publisher":{"@context":"https://schema.org","@type":"Organization","name":"TTapi","url":"https://www.tt2066.top"},"datePublished":"2026-12-15","dateModified":"2026-12-15"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TTapi","item":"https://kuku-momo.github.io/"},{"@type":"ListItem","position":2,"name":"claude 破甲中转站","item":"https://kuku-momo.github.io/claude-pojia-relay/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"破甲是什么意思","acceptedAnswer":{"@type":"Answer","text":"指提示词原样透传上游，不被前置过审、摘要或改写，模型的原始能力不被削掉。"}},{"@type":"Question","name":"需要海外信用卡吗","acceptedAnswer":{"@type":"Answer","text":"不需要。注册即开通，按量计费，无最低消费。"}}]}</script>
+<style>:root{--ink:#15202b;--mut:#5a6b7d;--line:#e2e8f0;--bg:#f7f9fc;--acc:#1f6feb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.78 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:840px;margin:0 auto;padding:0 22px 80px}
+header{background:#fff;border-bottom:1px solid var(--line);margin-bottom:28px}
+header .in{max-width:840px;margin:0 auto;padding:14px 22px;display:flex;gap:18px;align-items:center;font-size:14px}
+header a{color:var(--mut);text-decoration:none}header a:hover{color:var(--acc)}
+header .brand{font-weight:700;color:var(--ink);margin-right:auto}
+h1{font-size:30px;line-height:1.35;margin:26px 0 10px}
+h2{font-size:20px;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:16.5px;margin:22px 0 6px}
+p,li{color:#2b3a4a}li{margin:5px 0}ul,ol{margin:10px 0 10px 22px}
+.lead{font-size:17px;color:var(--mut);margin-bottom:22px}
+code{background:#eef2f7;border:1px solid #dde5ee;border-radius:5px;padding:1px 6px;font-size:14px}
+pre{background:#0f172a;color:#dbe6f5;padding:14px 16px;border-radius:9px;overflow:auto;font:13.5px/1.65 ui-monospace,Consolas,monospace}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef3f9;font-weight:600}
+.cta{display:block;background:var(--acc);color:#fff;text-decoration:none;text-align:center;padding:13px;border-radius:10px;font-weight:600;margin:26px 0}
+.note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:12px 16px;margin:18px 0;font-size:15px}
+.related{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:30px 0}
+.related h2{border:0;margin:0 0 8px;padding:0;font-size:16px}
+.related ul{margin:6px 0 0 20px}
+.tags{font-size:13.5px;color:var(--mut);margin-top:26px;line-height:2}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:13.5px;color:var(--mut)}
+a{color:var(--acc)}
+@media(max-width:640px){h1{font-size:24px}h2{font-size:18px}}</style></head><body>
+<header><div class="in"><a class="brand" href="https://kuku-momo.github.io/">TTapi 文档</a>
+<a href="https://ai.tt2066.top" rel="noopener">中转站</a><a href="https://kuku-momo.github.io/pojia-rates/">倍率表</a><a href="https://kuku-momo.github.io/ai-relay/">选型</a></div></header>
+<div class="wrap"><article>
+<h1>claude 破甲中转站：三条线路的差别与选择</h1>
+
+<p class="lead">Claude 这条线上，便宜和原封不动是直接冲突的。三条线路的差别不在价格表上，而在「上游到底是不是真机、中间有没有改你的话」。</p>
+
+<h2>三条线各是什么</h2>
+<table>
+<tr><th>线路</th><th>倍率</th><th>本质</th></tr>
+<tr><td>Kiro 三条</td><td>0.15 / 0.18 / 0.4×</td><td>Kiro 通道，便宜、能跑量，会按通道策略处理</td></tr>
+<tr><td>Max 段</td><td>0.9–1.5×</td><td>原封不动的真机，0 注入的分组不改口径</td></tr>
+<tr><td>AWSB</td><td>2.9×</td><td>最难拿的池子之一，只在极端要求下用</td></tr>
+</table>
+<div class="note">Kiro 的低倍率不是白来的：它是通道型供给，高峰会排队，且部分分组会按通道策略改写。要原文就别省这一段。</div>
+
+<h2>怎么判断该上哪条</h2>
+<table>
+<tr><th>你的情况</th><th>选</th></tr>
+<tr><td>批量跑测试、能接受排队</td><td>Kiro 99 缓 0.15×</td></tr>
+<tr><td>日常开发、要稳</td><td>Kiro 高缓 0.18×</td></tr>
+<tr><td>结果要能复现、给客户看</td><td>Max 0 注入 1.1× 起</td></tr>
+<tr><td>禁蒸馏、要现签</td><td>Max 现签 0 注入 1.5×</td></tr>
+<tr><td>什么都不将就</td><td>AWSB 2.9×</td></tr>
+</table>
+<p>编号与倍率的完整对照在 <a href="https://kuku-momo.github.io/pojia-rates/">倍率总表</a>。编号就是面板分组号，选错按错价扣。</p>
+
+<h2>接入</h2>
+<p>Claude Code 走 Anthropic 协议，<strong>base_url 不带 <code>/v1</code></strong>：</p>
+<pre><code>export ANTHROPIC_BASE_URL="https://ai.tt2066.top"
+export ANTHROPIC_AUTH_TOKEN="你的 Key"</code></pre>
+<p>curl 验证：</p>
+<pre><code>curl https://ai.tt2066.top/v1/messages \
+  -H "x-api-key: $ANTHROPIC_AUTH_TOKEN" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"claude-sonnet-4-5","max_tokens":64,"messages":[{"role":"user","content":"ping"}]}'</code></pre>
+<div class="note">配置里不带 <code>/v1</code>，但 curl 的路径里要带。这两处不一样，别抄混——配置带了就是稳定 404。</div>
+
+<h2>401 / 403 / 404 怎么排</h2>
+<table>
+<tr><th>状态码</th><th>含义</th><th>处理</th></tr>
+<tr><td>401</td><td>Key 无效，或用了 Bearer 而不是 x-api-key</td><td>改成 <code>x-api-key</code> 头</td></tr>
+<tr><td>403</td><td>Key 所在分组不含该模型</td><td>换分组</td></tr>
+<tr><td>404</td><td>base_url 多带了 <code>/v1</code>，或模型名错</td><td>去掉 <code>/v1</code>，核对模型名</td></tr>
+<tr><td>429</td><td>并发超限</td><td>退避，或换 Max 段</td></tr>
+<tr><td>503</td><td>该模型暂无健康上游</td><td>按 <code>Retry-After</code> 等</td></tr>
+</table>
+
+<h2>常见问题</h2>
+<h3>Kiro 会改提示词吗</h3>
+<p>部分分组会按通道策略处理。要一字不动就上 Max 的 0 注入分组。</p>
+<h3>Max 和官方的差别</h3>
+<p>Max 段是真机，0 注入不加壳；差别在出口和计费，不在模型本身。</p>
+<h3>能给 Claude Code 之外的客户端用吗</h3>
+<p>能，但那些客户端大多要 OpenAI 协议，得改用 <code>/v1</code> 那套，两套别混。</p>
+
+<p><a class="cta" href="https://ai.tt2066.top" rel="noopener">打开破甲中转站 · 注册即开通</a></p>
+<div class="tags">#claude破甲中转站 #claude 破甲 中转 #claude 中转站 线路 #claude code 破甲 中转 #claude 不降智 中转</div>
+</article>
+<div class="related"><h2>相关页面</h2><ul>
+<li><a href="https://kuku-momo.github.io/ai-relay/">API 中转站怎么选</a></li>
+<li><a href="https://kuku-momo.github.io/ttapi/">破甲中转站总览</a></li>
+<li><a href="https://kuku-momo.github.io/claude-pojia/">claude 破甲接入</a></li>
+<li><a href="https://kuku-momo.github.io/pojia-relay-compare/">破甲中转站怎么选（验收标准）</a></li>
+<li><a href="https://kuku-momo.github.io/pojia-models/">无审 / 满血 / 专线三条线</a></li>
+<li><a href="https://kuku-momo.github.io/pojia-rates/">分组倍率总表（43 组）</a></li>
+</ul></div>
+<footer><p>官网 <a href="https://www.tt2066.top" rel="noopener">tt2066.top</a> · 模型站 <a href="https://ai.tt2066.top" rel="noopener">ai.tt2066.top</a> · 更新于 2026-12-15</p>
+<p>TG 通知 <a href="https://t.me/jisou52" rel="noopener">@jisou52</a> · 群组 <a href="https://t.me/ttpojia" rel="noopener">@ttpojia</a></p></footer>
+</div></body></html>
